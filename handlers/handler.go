@@ -28,13 +28,22 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id--
+
+	err1 := GetArtistData()
+	if err1 != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	err2 := GetRelationData()
+	if err2 != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
 	if id < 0 || id > len(Artist) {
 		ErrorHandler(400, w, r)
 		return
 	}
 
-	GetArtistData()
-	GetRelationData()
 	artists := ArtistDetails{
 		ID:           id,
 		Image:        Artist[id].Image,
@@ -65,7 +74,10 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(405, w, r)
 		return
 	}
-	GetArtistData()
+	err = GetArtistData()
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
 
 	err = tmpl.Execute(w, Artist)
 	if err != nil {
