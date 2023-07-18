@@ -18,7 +18,7 @@ type err struct {
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("./templates/artist.html")
 	if err != nil {
-		ErrorHandler(404, w, r)
+		ErrorHandler(500, w, r)
 		return
 	}
 	base := path.Base(r.URL.String())
@@ -44,13 +44,16 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		CreationDate: Artist[id].CreationDate,
 		Relation:     Relation.Index[id].DatesLocations,
 	}
-	tmpl.Execute(w, artists)
+	err = tmpl.Execute(w, artists)
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
 }
 
 // load home page with all artists data
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
-		ErrorHandler(500, w, r)
+		ErrorHandler(404, w, r)
 		return
 	}
 	tmpl, err := template.ParseFiles("./templates/index.html")
@@ -58,9 +61,17 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(500, w, r)
 		return
 	}
+	if r.Method != "GET" {
+		ErrorHandler(405, w, r)
+		return
+	}
 	GetArtistData()
 
-	tmpl.Execute(w, Artist)
+	err = tmpl.Execute(w, Artist)
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
 }
 
 // Handling all errors
