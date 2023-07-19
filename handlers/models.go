@@ -1,6 +1,6 @@
 package handlers
 
-const baseUrl = "https://groupietrackers.herokuapp.com/api/"
+const baseUrl = "https://groupietrackers.herokuapp.com/api"
 
 type MyArtist struct {
 	ID           int      `json:"id"`

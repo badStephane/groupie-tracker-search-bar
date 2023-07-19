@@ -7,7 +7,7 @@ import (
 	"text/template"
 )
 
-// erro struc
+// error struct
 type err struct {
 	ErrorNumber      int
 	ErrorData        string
@@ -77,6 +77,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	err = GetArtistData()
 	if err != nil {
 		ErrorHandler(500, w, r)
+		return
 	}
 
 	err = tmpl.Execute(w, Artist)
@@ -108,7 +109,7 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Internal Server Error", 500)
 		return
 	}
-	w.WriteHeader(num)
+	// w.WriteHeader(num)
 	t.Execute(w, err{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
 }
 
