@@ -8,11 +8,12 @@ import (
 )
 
 var Artist []MyArtist
+var Artists []ArtistDetails
 var Location MyLocation
 var Dates MyDate
 var Relation MyRelation
 
-//geting artist data
+// getting artist data
 func GetArtistData() error {
 	resp, err := http.Get(baseUrl + "/artists")
 	if err != nil {
@@ -28,7 +29,7 @@ func GetArtistData() error {
 	return nil
 }
 
-//geting dates data
+// getting dates data
 func GetDatesData() error {
 	resp, err := http.Get(baseUrl + "/dates")
 	if err != nil {
@@ -44,7 +45,7 @@ func GetDatesData() error {
 	return nil
 }
 
-//geting locations data
+// getting locations data
 func GetLocationsData() error {
 	resp, err := http.Get(baseUrl + "/locations")
 	if err != nil {
@@ -60,7 +61,7 @@ func GetLocationsData() error {
 	return nil
 }
 
-//geting locations data
+// getting locations data
 func GetRelationData() error {
 	resp, err := http.Get(baseUrl + "/relation")
 	if err != nil {
