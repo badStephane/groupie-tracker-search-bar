@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"log"
 	"net/http"
 	"path"
 	"strconv"
@@ -113,31 +112,31 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	t.Execute(w, err{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
 }
 
-func SearchHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/search" {
-		ErrorHandler(404, w, r)
-		return
-	}
-	if r.Method != "POST" {
-		ErrorHandler(405, w, r)
-		return
-	}
-	temp, err := template.ParseFiles("./templates/search.html")
-	if err != nil {
-		log.Println(err.Error())
-		ErrorHandler(500, w, r)
-		return
-	}
-	Search(r.FormValue("searching"))
-	err = temp.Execute(w, FoundArtists)
-	if err != nil {
-		ErrorHandler(500, w, r)
-		return
-	}
+// func SearchHandler(w http.ResponseWriter, r *http.Request) {
+// 	if r.URL.Path != "/search" {
+// 		ErrorHandler(404, w, r)
+// 		return
+// 	}
+// 	if r.Method != "POST" {
+// 		ErrorHandler(405, w, r)
+// 		return
+// 	}
+// 	temp, err := template.ParseFiles("./templates/search.html")
+// 	if err != nil {
+// 		log.Println(err.Error())
+// 		ErrorHandler(500, w, r)
+// 		return
+// 	}
+// 	Search(r.FormValue("searching"))
+// 	err = temp.Execute(w, FoundArtists)
+// 	if err != nil {
+// 		ErrorHandler(500, w, r)
+// 		return
+// 	}
 
-	if err != nil {
-		log.Println(err.Error())
-		ErrorHandler(500, w, r)
-		return
-	}
-}
+// 	if err != nil {
+// 		log.Println(err.Error())
+// 		ErrorHandler(500, w, r)
+// 		return
+// 	}
+// }
