@@ -23,10 +23,15 @@
         </div>
     </header>
     <h1>Groupie Tracker</h1>
-    <form action="/search">
-      <input type="text" name="bar">
-      <button type="submit">Search</button>
-    </form><br>
+    <div class="form">
+      <form action="/search">
+        <div class="searchbar">
+          <input type="text" name="bar" class="search" placeholder="Enter keyword">
+        <button type="submit" class="findButton">Search</button>
+        </div>
+    </form>
+    </div>
+    <br>
     <div class="gallery">
         {{range .}} 
         <div class="element">
