@@ -60,8 +60,8 @@
               <tbody>
                 {{range $k, $v := $value}}
                 <tr>
-                  <td>{{$key}}</td>
-                  <td>{{$v}}</td>
+                  <td><a href="/date/{{$key}}">{{$key}}</a></td>
+                  <td><a href="/location/{{$k}}">{{$v}}</a></td>
                 </tr>
                 {{end}}
               </tbody>

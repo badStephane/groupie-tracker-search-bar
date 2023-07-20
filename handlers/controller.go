@@ -8,6 +8,7 @@ import (
 )
 
 var Artist []MyArtist
+var ArtistDet []ArtistDetails
 var Location MyLocation
 var Dates MyDate
 var Relation MyRelation

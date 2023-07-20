@@ -14,6 +14,92 @@ type err struct {
 	ErrorDescription string
 }
 
+/*
+	func LocationHandler(w http.ResponseWriter, r *http.Request) {
+		tmpl, err := template.ParseFiles("./templates/location.html")
+		if err != nil {
+			ErrorHandler(500, w, r)
+			return
+		}
+
+		base := path.Base(r.URL.String())
+
+		fmt.Println(base)
+		id, err := strconv.Atoi(base)
+		if err != nil {
+			ErrorHandler(404, w, r)
+			return
+		}
+		id--
+
+		err1 := GetLocationsData()
+		if err1 != nil {
+			ErrorHandler(500, w, r)
+			return
+		}
+		if id < 0 || id > len(Artist) {
+			ErrorHandler(400, w, r)
+			return
+		}
+
+		if id < 0 || id > len(Artist) {
+			ErrorHandler(400, w, r)
+			return
+		}
+
+		err = tmpl.Execute(w, Location.Index[id])
+		if err != nil {
+			ErrorHandler(500, w, r)
+		}
+	}
+*/
+func SearchHandler(w http.ResponseWriter, r *http.Request) {
+	tmpl, err := template.ParseFiles("./templates/artist.html")
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	input := r.FormValue("bar")
+	var elem int
+
+	err1 := GetArtistData()
+	if err1 != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	err2 := GetRelationData()
+	if err2 != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+
+	for id, content := range ArtistDet {
+		for _, member := range content.Members {
+			if input == content.Name || input == member || input == content.FirstAlbum {
+				elem = id
+				break
+			}
+		}
+
+	}
+
+	artists := ArtistDetails{
+		ID:           elem,
+		Image:        Artist[elem].Image,
+		Name:         Artist[elem].Name,
+		Members:      Artist[elem].Members,
+		FirstAlbum:   Artist[elem].FirstAlbum,
+		CreationDate: Artist[elem].CreationDate,
+		Relation:     Relation.Index[elem].DatesLocations,
+	}
+
+	err = tmpl.Execute(w, artists)
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
+
+}
+
 // display information on a specific artist
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("./templates/artist.html")
