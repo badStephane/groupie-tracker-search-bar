@@ -24,12 +24,27 @@
     </header>
     <h1>Groupie Tracker</h1>
     <div class="form">
-      <form action="/search">
-        <div class="searchbar">
-          <input type="text" name="bar" class="search" placeholder="Enter keyword">
-        <button type="submit" class="findButton">Search</button>
-        </div>
-    </form>
+      <form method="POST" action="/search">
+        <input list="navi" type="text" name="bar" autocomplete="off" class="search" placeholder="Enter keyword" >
+        <datalist id="navi">
+            {{range .}}
+            <option value="{{.Name}}"><p>{{.Name}} - name</p>
+            {{end}}
+            {{range .}}
+            {{range $k, $v := .Members}}<option value="{{.}}"><p>{{$v}} - Member </p>{{end}}
+            {{end}}
+            {{range .}}
+            <option value="{{.FirstAlbum}}"><p>{{.FirstAlbum}} - FirstAlbum {{.Name}}</p>
+            {{end}}
+            {{range .}}
+            <option value="{{.Name}}"><p>{{.CreationDate}} - CreationDate {{.Name}}</p>
+            {{end}}
+            {{range .}}
+            <option value="{{.Name}}"><p>{{.Name}} - Locations concert {{.Name}}</p>
+            {{end}}
+        </datalist>
+        <button class="findButton">Search</button>
+     
     </div>
     <br>
     <div class="gallery">

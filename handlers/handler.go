@@ -73,7 +73,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	for id, content := range ArtistDet {
+	for id, content := range Artist {
 		for _, member := range content.Members {
 			if input == content.Name || input == member || input == content.FirstAlbum {
 				elem = id
