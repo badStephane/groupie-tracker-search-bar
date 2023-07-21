@@ -19,6 +19,6 @@ func main() {
 
 	// listen Server here
 	fmt.Printf("starting server on http://localhost:8080\n")
-	err := http.ListenAndServe(":8088", mux)
+	err := http.ListenAndServe(":8080", mux)
 	log.Fatal(err)
 }
