@@ -15,6 +15,8 @@ func main() {
 
 	mux.HandleFunc("/", handlers.HomeHandler)
 	mux.HandleFunc("/artist/", handlers.ArtistHandler)
+	mux.HandleFunc("/location", handlers.LocationHandler)
+	mux.HandleFunc("/date", handlers.DateHandler)
 	mux.HandleFunc("/search", handlers.SearchHandler)
 
 	// listen Server here

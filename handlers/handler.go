@@ -14,45 +14,48 @@ type err struct {
 	ErrorDescription string
 }
 
-/*
-	func LocationHandler(w http.ResponseWriter, r *http.Request) {
-		tmpl, err := template.ParseFiles("./templates/location.html")
-		if err != nil {
-			ErrorHandler(500, w, r)
-			return
-		}
-
-		base := path.Base(r.URL.String())
-
-		fmt.Println(base)
-		id, err := strconv.Atoi(base)
-		if err != nil {
-			ErrorHandler(404, w, r)
-			return
-		}
-		id--
-
-		err1 := GetLocationsData()
-		if err1 != nil {
-			ErrorHandler(500, w, r)
-			return
-		}
-		if id < 0 || id > len(Artist) {
-			ErrorHandler(400, w, r)
-			return
-		}
-
-		if id < 0 || id > len(Artist) {
-			ErrorHandler(400, w, r)
-			return
-		}
-
-		err = tmpl.Execute(w, Location.Index[id])
-		if err != nil {
-			ErrorHandler(500, w, r)
-		}
+func LocationHandler(w http.ResponseWriter, r *http.Request) {
+	err1 := GetLocationsData()
+	if err1 != nil {
+		ErrorHandler(500, w, r)
+		return
 	}
-*/
+	tmpl, err := template.ParseFiles("./templates/location.html")
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	data := FormatterLoc(Location)
+	data = RemoveDuplicateLoc(data)
+
+	err = tmpl.Execute(w, data)
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
+
+}
+
+func DateHandler(w http.ResponseWriter, r *http.Request) {
+	err1 := GetDatesData()
+	if err1 != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	tmpl, err := template.ParseFiles("./templates/date.html")
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	data := Formatter(Dates)
+	data = RemoveDuplicateDate(data)
+
+	err = tmpl.Execute(w, data)
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
+
+}
+
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("./templates/artist.html")
 	if err != nil {
@@ -147,28 +150,52 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 // load home page with all artists data
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" {
-		ErrorHandler(404, w, r)
-		return
-	}
-	tmpl, err := template.ParseFiles("./templates/index.html")
-	if err != nil {
-		ErrorHandler(500, w, r)
-		return
-	}
+	// if r.URL.Path != "/" {
+	// 	ErrorHandler(404, w, r)
+	// 	return
+	// }
+	// tmpl, err := template.ParseFiles("./templates/index.html")
+	// if err != nil {
+	// 	ErrorHandler(500, w, r)
+	// 	return
+	// }
 	if r.Method != "GET" {
 		ErrorHandler(405, w, r)
 		return
 	}
-	err = GetArtistData()
-	if err != nil {
-		ErrorHandler(500, w, r)
-	}
+	// err = GetArtistData()
+	// if err != nil {
+	// 	ErrorHandler(500, w, r)
+	// }
 
-	err = tmpl.Execute(w, Artist)
-	if err != nil {
-		ErrorHandler(500, w, r)
-		return
+	// err = tmpl.Execute(w, Artist)
+	// if err != nil {
+	// 	ErrorHandler(500, w, r)
+	// 	return
+	// }
+	switch r.URL.Path {
+	case "/":
+		tmpl, err := template.ParseFiles("./templates/index.html")
+		if err != nil {
+			ErrorHandler(500, w, r)
+			return
+		}
+		err = GetArtistData()
+		if err != nil {
+			ErrorHandler(500, w, r)
+		}
+
+		err = tmpl.Execute(w, Artist)
+		if err != nil {
+			ErrorHandler(500, w, r)
+			return
+		}
+	case "/artist/":
+		ArtistHandler(w, r)
+	case "/location":
+		LocationHandler(w, r)
+	default:
+		ErrorHandler(404, w, r)
 	}
 }
 
