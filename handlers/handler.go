@@ -75,7 +75,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 
 	for id, content := range ArtistDet {
 		for _, member := range content.Members {
-			if input == content.Name || input == member || input == content.FirstAlbum {
+			if input == content.Name || input == member || input == content.FirstAlbum || input == strconv.Itoa(content.CreationDate) {
 				elem = id
 				break
 			}

@@ -172,6 +172,8 @@ hr {
   width: 10%;
 }
 
+/* Searchbar styling */
+
 .searchbar{
   position: relative;
   display: inline;
@@ -214,3 +216,4 @@ hr {
 	position:relative;
 	top:1px;
 }
+
