@@ -13,7 +13,7 @@ var Location MyLocation
 var Dates MyDate
 var Relation MyRelation
 
-//geting artist data
+// geting artist data
 func GetArtistData() error {
 	resp, err := http.Get(baseUrl + "/artists")
 	if err != nil {
@@ -29,7 +29,7 @@ func GetArtistData() error {
 	return nil
 }
 
-//geting dates data
+// geting dates data
 func GetDatesData() error {
 	resp, err := http.Get(baseUrl + "/dates")
 	if err != nil {
@@ -45,7 +45,7 @@ func GetDatesData() error {
 	return nil
 }
 
-//geting locations data
+// geting locations data
 func GetLocationsData() error {
 	resp, err := http.Get(baseUrl + "/locations")
 	if err != nil {
@@ -61,7 +61,7 @@ func GetLocationsData() error {
 	return nil
 }
 
-//geting locations data
+// geting locations data
 func GetRelationData() error {
 	resp, err := http.Get(baseUrl + "/relation")
 	if err != nil {
@@ -77,17 +77,17 @@ func GetRelationData() error {
 	return nil
 }
 
-func FormatterLoc(data MyLocation) MyLocation{
+func FormatterLoc(data MyLocation) MyLocation {
 	re := regexp.MustCompile(`(\-)|(\_)`)
-	for _, v := range data.Index{
-		for i := 0; i < len(v.Locations); i++{
+	for _, v := range data.Index {
+		for i := 0; i < len(v.Locations); i++ {
 			v.Locations[i] = re.ReplaceAllString(v.Locations[i], " ")
 		}
 	}
 	return data
 }
 
-func RemoveDuplicateLoc(data MyLocation) MyLocation{
+func RemoveDuplicateLoc(data MyLocation) MyLocation {
 	locMap := make(map[string]bool)
 
 	for i := 0; i < len(data.Index); i++ {
@@ -96,7 +96,7 @@ func RemoveDuplicateLoc(data MyLocation) MyLocation{
 		for _, location := range data.Index[i].Locations {
 			if !locMap[location] {
 				locations = append(locations, location)
-				locMap[location] = true			
+				locMap[location] = true
 			}
 		}
 		data.Index[i].Locations = locations
@@ -104,17 +104,17 @@ func RemoveDuplicateLoc(data MyLocation) MyLocation{
 	return data
 }
 
-func Formatter(data MyDate) MyDate{
-	re := regexp.MustCompile(`(\-)|(\*)`)
-	for _, v := range data.Index{
-		for i := 0; i < len(v.Dates); i++{
+func Formatter(data MyDate) MyDate {
+	re := regexp.MustCompile(`(\*)`)
+	for _, v := range data.Index {
+		for i := 0; i < len(v.Dates); i++ {
 			v.Dates[i] = re.ReplaceAllString(v.Dates[i], " ")
 		}
 	}
 	return data
 }
 
-func RemoveDuplicateDate(data MyDate) MyDate{
+func RemoveDuplicateDate(data MyDate) MyDate {
 	DateMap := make(map[string]bool)
 
 	for i := 0; i < len(data.Index); i++ {
@@ -123,7 +123,7 @@ func RemoveDuplicateDate(data MyDate) MyDate{
 		for _, location := range data.Index[i].Dates {
 			if !DateMap[location] {
 				date = append(date, location)
-				DateMap[location] = true			
+				DateMap[location] = true
 			}
 		}
 		data.Index[i].Dates = date
