@@ -17,8 +17,8 @@
                 <ul>
                     <li class="header"><a class="active" href="/">Groupie Tracker</a></li>
                     <li class="menu"><a href="/location">Locations</a></li>
+                    <li class="menu"><a href="/date">Dates</a></li>
                     <!-- <li class="menu"><a href="#news">Locations</a></li> -->
-                    <!-- <li class="menu"><a href="#contact">Dates</a></li> -->
                   </ul>
             </div>
         </header>
@@ -27,10 +27,11 @@
         <nav>
             <a class="link" href="/">⬅</a>
         </nav>
-        <h2>{{.Name}}</h2>
+        <h2>{{.Name}}</h2><br>
         <div id="members" class=" ">
           <img src="{{.Image}}" alt="Group/Artist image">
           <br>
+          <hr>
           <h2>Members</h2>
           {{range $key, $value := .Members}}
             <p>{{$value}}</p>
