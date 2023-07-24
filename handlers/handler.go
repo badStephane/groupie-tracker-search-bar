@@ -27,8 +27,59 @@ func SearchNotFoundHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 }
+
+func DateDetails(w http.ResponseWriter, r *http.Request) {
+	input := strings.ToLower(r.URL.Query()["date"][0])
+	if len(input) != 0{
+		input = input[1:]
+	}
+	var concernedArtists []MyArtist
+	var artistsIndex []int
+	var err error
+
+	tmpl, err := template.ParseFiles("./templates/datedetails.html")
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+
+	err = GetArtistData()
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	err = GetDatesData()
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
+	}
+	for index, value := range Dates.Index {
+		for _, date := range value.Dates{
+			if strings.Contains(strings.ToLower(date), input) {
+				artistsIndex = append(artistsIndex, index)
+			}
+		}
+	}
+	for i, value := range Artist {
+		for index := range artistsIndex {
+			if i == index {
+				concernedArtists = append(concernedArtists, value)
+				continue
+			}
+		}
+	}
+	if len(concernedArtists) == 0 {
+		SearchNotFoundHandler(w, r)
+		return
+	}
+	err = tmpl.Execute(w, concernedArtists)
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
+}
+
 func LocDetails(w http.ResponseWriter, r *http.Request) {
-	input := r.URL.Query()["location"][0]
+	input := strings.ToLower(r.URL.Query()["location"][0])
 	var concernedArtists []MyArtist
 	var artistsIndex []int
 	var err error
@@ -49,10 +100,9 @@ func LocDetails(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(500, w, r)
 		return
 	}
-
 	for index, value := range Location.Index {
 		for _, loc := range value.Locations {
-			if loc == input {
+			if strings.Contains(strings.ToLower(loc), input) {
 				artistsIndex = append(artistsIndex, index)
 			}
 		}
@@ -66,7 +116,7 @@ func LocDetails(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if len(concernedArtists) == 0 {
-		ErrorHandler(404, w, r)
+		SearchNotFoundHandler(w, r)
 		return
 	}
 	err = tmpl.Execute(w, concernedArtists)
@@ -177,7 +227,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	input := r.FormValue("bar")
+	input := strings.ToLower(r.FormValue("bar"))
 	var elem int
 	pageToHandle := ""
 	var find bool
@@ -195,7 +245,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 
 	for id, content := range Artist {
 		for _, member := range content.Members {
-			if strings.ToLower(input) == strings.ToLower(content.Name) || strings.ToLower(input) == strings.ToLower(member) || strings.ToLower(input) == strings.ToLower(content.FirstAlbum) {
+			if strings.Contains(strings.ToLower(content.Name), input) || strings.Contains(strings.ToLower(member), input) || strings.Contains(strings.ToLower(content.FirstAlbum), input) {
 				elem = id
 				pageToHandle = "artist"
 				find = true
@@ -204,8 +254,9 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if !find {
-		url := "/location/locationdetails/?" + input
-		http.Redirect(w, r, url, 0)
+		url := "http://localhost:8080/location/locationdetails/?location=" + input
+		http.Redirect(w, r, url, http.StatusFound)
+
 	}
 
 	if pageToHandle == "artist" {

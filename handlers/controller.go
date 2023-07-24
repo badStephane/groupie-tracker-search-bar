@@ -68,13 +68,13 @@ func GetLocationsData() error {
 func GetRelationData() error {
 	resp, err := http.Get(baseUrl + "/relation")
 	if err != nil {
-		return errors.New("Error by get")
+		return errors.New("error by get")
 	}
 	defer resp.Body.Close()
 
 	bytes, err := ioutil.ReadAll(resp.Body)
 	if err != nil {
-		return errors.New("Error by ReadAll")
+		return errors.New("error by ReadAll")
 	}
 	json.Unmarshal(bytes, &Relation)
 	return nil
