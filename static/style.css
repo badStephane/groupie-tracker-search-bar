@@ -214,3 +214,39 @@ hr {
 	position:relative;
 	top:1px;
 }
+
+/*--------------------Location style---------------------------*/
+
+.DivCenter {
+  width: 100%;
+  text-align: center;
+}
+
+.location {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn {
+  padding: 5px 0px;
+}
+
+.button {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 5px;
+  width: 400px;
+  height: 100px;
+  background-color: #00ADB5;
+  margin: 20px;
+  font-size: x-large;
+  text-transform: capitalize;
+  font-weight: 500;
+  font-family: 'Oswald', sans-serif;
+  box-shadow: 0px 4px 4px black;
+  cursor: pointer;
+  color: #fff;
+}
