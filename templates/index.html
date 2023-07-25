@@ -36,6 +36,12 @@
             <option value="{{.Name}}"><p>{{.CreationDate}} - CreationDate {{.Name}}</p>
             <option value="{{.Name}}"><p>{{.Name}} - Locations concert {{.Name}}</p>
           {{end}}
+          {{range .Location.Index}}
+          
+          {{range .Locations}}
+          <option value="{{.}}"><p>{{.}} - Location</p>
+          {{end}}
+          {{end}}
                 
         </datalist>
         <button class="findButton">Search</button>

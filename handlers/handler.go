@@ -8,29 +8,17 @@ import (
 	"text/template"
 )
 
-// erro struc
+// error struc
 type err struct {
 	ErrorNumber      int
 	ErrorData        string
 	ErrorDescription string
 }
 
-func SearchNotFoundHandler(w http.ResponseWriter, r *http.Request) {
-	tmpl, err := template.ParseFiles("./templates/searchnotfound.html")
-	if err != nil {
-		ErrorHandler(404, w, r)
-	}
-
-	err = tmpl.Execute(w, nil)
-	if err != nil {
-		ErrorHandler(500, w, r)
-	}
-
-}
-
+//Display the artists whose did concert in the specific date
 func DateDetails(w http.ResponseWriter, r *http.Request) {
 	input := strings.ToLower(r.URL.Query()["date"][0])
-	if len(input) != 0{
+	if len(input) != 0 {
 		input = input[1:]
 	}
 	var concernedArtists []MyArtist
@@ -54,20 +42,13 @@ func DateDetails(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	for index, value := range Dates.Index {
-		for _, date := range value.Dates{
+		for _, date := range value.Dates {
 			if strings.Contains(strings.ToLower(date), input) {
 				artistsIndex = append(artistsIndex, index)
 			}
 		}
 	}
-	for i, value := range Artist {
-		for index := range artistsIndex {
-			if i == index {
-				concernedArtists = append(concernedArtists, value)
-				continue
-			}
-		}
-	}
+	concernedArtists = getConcernedArtist(artistsIndex, Artist)
 	if len(concernedArtists) == 0 {
 		SearchNotFoundHandler(w, r)
 		return
@@ -78,6 +59,22 @@ func DateDetails(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+//geting artists these are concerned by the search
+func getConcernedArtist(artistsIndex []int, Artist []MyArtist) []MyArtist {
+	var concernedArtists []MyArtist
+
+	for _, index := range artistsIndex {
+		for i, value := range Artist {
+			if i == index {
+				concernedArtists = append(concernedArtists, value)
+				continue
+			}
+		}
+	}
+	return concernedArtists
+}
+
+//Display the artists did concert in the specific location
 func LocDetails(w http.ResponseWriter, r *http.Request) {
 	input := strings.ToLower(r.URL.Query()["location"][0])
 	var concernedArtists []MyArtist
@@ -107,14 +104,10 @@ func LocDetails(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	for i, value := range Artist {
-		for index := range artistsIndex {
-			if i == index {
-				concernedArtists = append(concernedArtists, value)
-				continue
-			}
-		}
-	}
+
+	concernedArtists = getConcernedArtist(artistsIndex, Artist)
+
+	//if no artis has been found for the key word, display not found page
 	if len(concernedArtists) == 0 {
 		SearchNotFoundHandler(w, r)
 		return
@@ -125,6 +118,7 @@ func LocDetails(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+//Display all the dates
 func DateHandler(w http.ResponseWriter, r *http.Request) {
 	err1 := GetDatesData()
 	if err1 != nil {
@@ -157,6 +151,7 @@ func DateHandler(w http.ResponseWriter, r *http.Request) {
 // 	return data
 // }
 
+//Remove the duplicate dates
 func RemoveDuplicateDate(data MyDate) MyDate {
 	DateMap := make(map[string]bool)
 
@@ -174,6 +169,7 @@ func RemoveDuplicateDate(data MyDate) MyDate {
 	return data
 }
 
+//Display all the locations in location page
 func LocationHandler(w http.ResponseWriter, r *http.Request) {
 	err1 := GetLocationsData()
 	if err1 != nil {
@@ -194,6 +190,8 @@ func LocationHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(500, w, r)
 	}
 }
+
+//Remove all duplicated locations
 func RemoveDuplicateLoc(data MyLocation) MyLocation {
 	locMap := make(map[string]bool)
 
@@ -220,68 +218,6 @@ func RemoveDuplicateLoc(data MyLocation) MyLocation {
 //		}
 //		return data
 //	}
-func SearchHandler(w http.ResponseWriter, r *http.Request) {
-	tmpl, err := template.ParseFiles("./templates/artist.html")
-	if err != nil {
-		ErrorHandler(500, w, r)
-		return
-	}
-
-	input := strings.ToLower(r.FormValue("bar"))
-	var elem int
-	pageToHandle := ""
-	var find bool
-
-	err1 := GetArtistData()
-	if err1 != nil {
-		ErrorHandler(500, w, r)
-		return
-	}
-	err2 := GetRelationData()
-	if err2 != nil {
-		ErrorHandler(500, w, r)
-		return
-	}
-
-	for id, content := range Artist {
-		for _, member := range content.Members {
-			if strings.Contains(strings.ToLower(content.Name), input) || strings.Contains(strings.ToLower(member), input) || strings.Contains(strings.ToLower(content.FirstAlbum), input) {
-				elem = id
-				pageToHandle = "artist"
-				find = true
-				break
-			}
-		}
-	}
-	if !find {
-		url := "http://localhost:8080/location/locationdetails/?location=" + input
-		http.Redirect(w, r, url, http.StatusFound)
-
-	}
-
-	if pageToHandle == "artist" {
-		artists := ArtistDetails{
-			ID:           elem,
-			Image:        Artist[elem].Image,
-			Name:         Artist[elem].Name,
-			Members:      Artist[elem].Members,
-			FirstAlbum:   Artist[elem].FirstAlbum,
-			CreationDate: Artist[elem].CreationDate,
-			Relation:     Relation.Index[elem].DatesLocations,
-		}
-
-		err = tmpl.Execute(w, artists)
-		if err != nil {
-			ErrorHandler(500, w, r)
-		}
-	} else if pageToHandle == "location" {
-
-	} else {
-		SearchNotFoundHandler(w, r)
-		return
-	}
-
-}
 
 // display information on a specific artist
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
@@ -351,10 +287,11 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		ErrorHandler(500, w, r)
 	}
+	data := RemoveDuplicateLoc(Location)
 
 	pageData := PageData{
 		Artist:   Artist,
-		Location: Location,
+		Location: data,
 	}
 
 	err = tmpl.Execute(w, pageData)
