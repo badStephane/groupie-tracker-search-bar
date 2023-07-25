@@ -11,12 +11,13 @@ var Artist []MyArtist
 var Location MyLocation
 var Dates MyDate
 var Relation MyRelation
-type PageData struct{
-	Artist []MyArtist
+
+type PageData struct {
+	Artist   []MyArtist
 	Location MyLocation
 }
 
-//geting artist data
+// geting artist data
 func GetArtistData() error {
 	resp, err := http.Get(baseUrl + "/artists")
 	if err != nil {
@@ -32,7 +33,7 @@ func GetArtistData() error {
 	return nil
 }
 
-//geting dates data
+// geting dates data
 func GetDatesData() error {
 	resp, err := http.Get(baseUrl + "/dates")
 	if err != nil {
@@ -48,7 +49,7 @@ func GetDatesData() error {
 	return nil
 }
 
-//geting locations data
+// geting locations data
 func GetLocationsData() error {
 	resp, err := http.Get(baseUrl + "/locations")
 	if err != nil {
@@ -64,7 +65,7 @@ func GetLocationsData() error {
 	return nil
 }
 
-//geting locations data
+// geting locations data
 func GetRelationData() error {
 	resp, err := http.Get(baseUrl + "/relation")
 	if err != nil {
