@@ -7,8 +7,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Faster+One&family=Monoton&family=Oswald&display=swap" rel="stylesheet"> 
-        <link rel="shortcut icon" href="../static/favicon.ico">
-        <link rel="stylesheet" href="../static/style.css">
+        <link rel="shortcut icon" href="/static/favicon.ico">
+        <link rel="stylesheet" href="/static/style.css">
         <title>Artist | Groupie Tracker</title>
     </head>
     <body>
@@ -16,9 +16,9 @@
             <div class="navbar">
                 <ul>
                     <li class="header"><a class="active" href="/">Groupie Tracker</a></li>
-                    <!-- <li class="menu"><a href="#home">Artists</a></li>
-                    <li class="menu"><a href="#news">Locations</a></li>
-                    <li class="menu"><a href="#contact">Dates</a></li> -->
+                    <!-- <li class="menu"><a href="#home">Artists</a></li> -->
+                    <li class="menu"><a href="/location">Locations</a></li>
+                    <li class="menu"><a href="/date">Dates</a></li> 
                   </ul>
             </div>
         </header>
@@ -60,8 +60,8 @@
               <tbody>
                 {{range $k, $v := $value}}
                 <tr>
-                  <td><a href="/date/{{$key}}">{{$key}}</a></td>
-                  <td><a href="/location/{{$k}}">{{$v}}</a></td>
+                  <td>{{$key}}</td>
+                  <td>{{$v}}</td>
                 </tr>
                 {{end}}
               </tbody>
