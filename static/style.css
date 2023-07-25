@@ -17,11 +17,9 @@ ul {
   overflow: hidden;
   background-color: #EEEEEE;
 }
-
 li {
   float: left;
 }
-
 li a {
   display: block;
   color: white;
@@ -29,51 +27,42 @@ li a {
   padding: 6px 8px;
   text-decoration: none;
 }
-
 li a:hover:not(.active) {
   background-color: #111;
 }
-
 .active {
   font-size: 20px;
   font-family: 'Oswald', sans-serif;
   background-color: #00ADB5;
 }
-
 .menu{
   font-size: 20px;
   font-family: 'Oswald', sans-serif;
   float: right;
   background-color: #222831;
 }
-
-
     .container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
   }
-
   .card {
     margin: 15px;
     border: 1px solid rgb(134, 134, 134);
     border-radius: 10px;
     text-align: center;
     background:#00ADB5  none repeat scroll 0% 0%;
-
     /* background-color: rgb(233, 233, 233); */
   }
   .image {
     border-radius: 50%;
   }
-
   /*artistpage*/
   #containerArtist{
     width: 75%;
     background-color: red;
   }
-
   .errorStatus {
     color:gray;
     font-size: 8.0rem;
@@ -130,7 +119,6 @@ font-family: 'Oswald', sans-serif;
 label{
   color:#EEEEEE;
 }
-
 h1 {
   color:#EEEEEE;
   font-size: 3.7rem;
@@ -156,7 +144,6 @@ table {
   text-align: center;
   width: 50%;
 }
-
 tr:hover {
   background-color: rgb(233, 222, 72);
   color:#222831;
@@ -175,9 +162,6 @@ hr {
   margin: 100px auto;
   width: 10%;
 }
-
-/* Searchbar styling */
-
 .searchbar{
   position: relative;
   display: inline;
@@ -186,7 +170,6 @@ hr {
 .form{
   margin-bottom: 15px;
 }
-
 .search {
   background-color: #f5f5f5;
   border: 1px solid grey;
@@ -220,16 +203,11 @@ hr {
 	position:relative;
 	top:1px;
 }
-
-<<<<<<< HEAD
-=======
 /*--------------------Location style---------------------------*/
-
 .DivCenter {
   width: 100%;
   text-align: center;
 }
-
 .location {
   display: flex;
   flex-direction: row;
@@ -237,11 +215,9 @@ hr {
   width: 100%;
   justify-content: center;
 }
-
 .btn {
   padding: 5px 0px;
 }
-
 .button {
   border: 1px solid #ccc;
   border-radius: 10px;
@@ -258,4 +234,3 @@ hr {
   cursor: pointer;
   color: #fff;
 }
->>>>>>> secondBranch
