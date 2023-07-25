@@ -37,7 +37,7 @@ func DateDetails(w http.ResponseWriter, r *http.Request) {
 	var artistsIndex []int
 	var err error
 
-	tmpl, err := template.ParseFiles("./templates/datedetails.html")
+	tmpl, err := template.ParseFiles("./templates/datelocdetails.html")
 	if err != nil {
 		ErrorHandler(500, w, r)
 		return
@@ -84,7 +84,7 @@ func LocDetails(w http.ResponseWriter, r *http.Request) {
 	var artistsIndex []int
 	var err error
 
-	tmpl, err := template.ParseFiles("./templates/locationdetails.html")
+	tmpl, err := template.ParseFiles("./templates/datelocdetails.html")
 	if err != nil {
 		ErrorHandler(500, w, r)
 		return
