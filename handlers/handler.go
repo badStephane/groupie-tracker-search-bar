@@ -3,6 +3,7 @@ package handlers
 import (
 	"net/http"
 	"path"
+	"regexp"
 	"strconv"
 	"strings"
 	"text/template"
@@ -15,7 +16,7 @@ type err struct {
 	ErrorDescription string
 }
 
-//Display the artists whose did concert in the specific date
+// Display the artists whose did concert in the specific date
 func DateDetails(w http.ResponseWriter, r *http.Request) {
 	input := strings.ToLower(r.URL.Query()["date"][0])
 	if len(input) != 0 {
@@ -25,7 +26,7 @@ func DateDetails(w http.ResponseWriter, r *http.Request) {
 	var artistsIndex []int
 	var err error
 
-	tmpl, err := template.ParseFiles("./templates/datelocdetails.html")
+	tmpl, err := template.ParseFiles("./templates/datedetails.html")
 	if err != nil {
 		ErrorHandler(500, w, r)
 		return
@@ -59,7 +60,7 @@ func DateDetails(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-//geting artists these are concerned by the search
+// geting artists these are concerned by the search
 func getConcernedArtist(artistsIndex []int, Artist []MyArtist) []MyArtist {
 	var concernedArtists []MyArtist
 
@@ -74,7 +75,7 @@ func getConcernedArtist(artistsIndex []int, Artist []MyArtist) []MyArtist {
 	return concernedArtists
 }
 
-//Display the artists did concert in the specific location
+// Display the artists did concert in the specific location
 func LocDetails(w http.ResponseWriter, r *http.Request) {
 	input := strings.ToLower(r.URL.Query()["location"][0])
 	var concernedArtists []MyArtist
@@ -118,7 +119,7 @@ func LocDetails(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-//Display all the dates
+// Display all the dates
 func DateHandler(w http.ResponseWriter, r *http.Request) {
 	err1 := GetDatesData()
 	if err1 != nil {
@@ -133,6 +134,7 @@ func DateHandler(w http.ResponseWriter, r *http.Request) {
 	// data := Formatter(Dates)
 	// data = RemoveDuplicateDate(data)
 	data := RemoveDuplicateDate(Dates)
+	data = Formatter(data)
 
 	err = tmpl.Execute(w, data)
 	if err != nil {
@@ -141,17 +143,17 @@ func DateHandler(w http.ResponseWriter, r *http.Request) {
 
 }
 
-// func Formatter(data MyDate) MyDate {
-// 	re := regexp.MustCompile(`(\*)`)
-// 	for _, v := range data.Index {
-// 		for i := 0; i < len(v.Dates); i++ {
-// 			v.Dates[i] = re.ReplaceAllString(v.Dates[i], " ")
-// 		}
-// 	}
-// 	return data
-// }
+func Formatter(data MyDate) MyDate {
+	re := regexp.MustCompile(`(\*)`)
+	for _, v := range data.Index {
+		for i := 0; i < len(v.Dates); i++ {
+			v.Dates[i] = re.ReplaceAllString(v.Dates[i], " ")
+		}
+	}
+	return data
+}
 
-//Remove the duplicate dates
+// Remove the duplicate dates
 func RemoveDuplicateDate(data MyDate) MyDate {
 	DateMap := make(map[string]bool)
 
@@ -169,7 +171,7 @@ func RemoveDuplicateDate(data MyDate) MyDate {
 	return data
 }
 
-//Display all the locations in location page
+// Display all the locations in location page
 func LocationHandler(w http.ResponseWriter, r *http.Request) {
 	err1 := GetLocationsData()
 	if err1 != nil {
@@ -191,7 +193,7 @@ func LocationHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-//Remove all duplicated locations
+// Remove all duplicated locations
 func RemoveDuplicateLoc(data MyLocation) MyLocation {
 	locMap := make(map[string]bool)
 

@@ -11,38 +11,42 @@ body {
   min-height: 100vh;
 }
 ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background-color: #292b38;
-  }
-  
-  li {
-    float: left;
-  }
-  
-  li a {
-    display: block;
-    color: white;
-    text-align: center;
-    padding: 14px 16px;
-    text-decoration: none;
-  }
-  
-  li a:hover:not(.active) {
-    background-color: #111;
-  }
-  
-  .active {
-    font-size: 25px;
-    font-family: 'Oswald', sans-serif;
-    background-color: #00ADB5;
-  }
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #EEEEEE;
+}
 
-  .menu{
-    float: right;
-  }
+li {
+  float: left;
+}
+
+li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 6px 8px;
+  text-decoration: none;
+}
+
+li a:hover:not(.active) {
+  background-color: #111;
+}
+
+.active {
+  font-size: 20px;
+  font-family: 'Oswald', sans-serif;
+  background-color: #00ADB5;
+}
+
+.menu{
+  font-size: 20px;
+  font-family: 'Oswald', sans-serif;
+  float: right;
+  background-color: #222831;
+}
+
 
     .container {
     display: flex;
