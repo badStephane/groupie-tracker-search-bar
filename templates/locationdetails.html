@@ -16,13 +16,29 @@
             <div class="navbar">
                 <ul>
                     <li class="header"><a class="active" href="/">Groupie Tracker</a></li>
-                    <!-- <li class="menu"><a href="#home">Artists</a></li>
-                    <li class="menu"><a href="#news">Locations</a></li>
-                    <li class="menu"><a href="#contact">Dates</a></li> -->
+        <li class="menu"><a href="/location">Locations</a></li>
+        <li class="menu"><a href="/date">Dates</a></li>
                   </ul>
             </div>
         </header>
         <h1>Groupie Tracker</h1>
-    
+        <!-- <nav>
+            <a class="link" href="/">⬅</a>
+        </nav> -->
+        <div class="container">
+            <div class="content">
+                <h1 class="Titre"> {{.Locations}} </h1>
+            </div>
+        </div>   
+        <div class="gallery">
+            {{range .MyArtist}} 
+            <div class="element">
+             <a href="/artist/{{.ID}}" class="label" name="dir" id="dir" action="click">
+                <img src="{{.Image}}"> <br>
+                <h3>{{.Name}}</h3>
+              </a><br></option>
+            </div>
+            {{end}}
+          </div>  
 </body>
 </html>

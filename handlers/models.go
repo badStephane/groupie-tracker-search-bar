@@ -21,7 +21,7 @@ type ArtistDetails struct {
 	Members      []string `json:"members"`
 	CreationDate int      `json:"creationDate"`
 	FirstAlbum   string   `json:"firstAlbum"`
-	Relation map[string][]string
+	Relation     map[string][]string
 }
 
 type MyLocation struct {
@@ -30,6 +30,12 @@ type MyLocation struct {
 		Locations []string `json:"locations"`
 		Dates     string   `json:"dates"`
 	} `json:"index"`
+}
+
+type Locations struct {
+	ID        int      `json:"id"`
+	Locations []string `json:"locations"`
+	Dates     string   `json:"dates"`
 }
 
 type MyDate struct {
@@ -44,4 +50,24 @@ type MyRelation struct {
 		ID             int                 `json:"id"`
 		DatesLocations map[string][]string `json:"datesLocations"`
 	} `json:"index"`
+}
+
+type Relations struct {
+	ID             int                 `json:"id"`
+	DatesLocations map[string][]string `json:"datesLocations"`
+}
+
+type PageData struct {
+	Artistes  MyArtist
+	Relations Relations
+	// Autres données que vous souhaitez envoyer à la page
+}
+
+type LocationData struct {
+	Location string
+	Artistes []MyArtist
+}
+type DateLocationData struct {
+	Date     string
+	Location []Locations
 }

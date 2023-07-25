@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"path"
 	"strconv"
+	"strings"
 	"text/template"
 )
 
@@ -15,7 +16,9 @@ type err struct {
 }
 
 func LocationHandler(w http.ResponseWriter, r *http.Request) {
-	err1 := GetLocationsData()
+	switch r.URL.Path {
+	case "/location":
+		err1 := GetLocationsData()
 	if err1 != nil {
 		ErrorHandler(500, w, r)
 		return
@@ -32,7 +35,53 @@ func LocationHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		ErrorHandler(500, w, r)
 	}
+case "/location/artist":
+	ArtistLocationsHandler(w, r)
+default:
+	ErrorHandler(404, w, r)
+}
+	}
+	
 
+
+func ArtistLocationsHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method == "GET" {
+		location := r.FormValue("location")
+		err1 := GetLocationsData()
+		if err1 != nil {
+			ErrorHandler(500, w, r)
+			return
+		}
+		data := FormatterLoc(Location)
+		ids, verif := SearchLocation(data, location)
+		if verif > 0 {
+			Artist, err := GetartistByID(ids)
+			if err != nil {
+				ErrorHandler(500, w, r)
+				return
+			}
+			temp, err := template.ParseFiles("templates/locationdetails.html")
+			if err != nil {
+				ErrorHandler(500, w, r)
+				return
+			}
+			locationData := LocationData{
+				Location: strings.ToUpper(location),
+				Artistes: Artist,
+			}
+			err = temp.Execute(w, locationData)
+			if err != nil {
+				ErrorHandler(500, w, r)
+				return
+			}
+		} else {
+			ErrorHandler(400, w, r)
+			return
+		}
+	} else {
+		ErrorHandler(405, w, r)
+		return
+	}
 }
 
 func DateHandler(w http.ResponseWriter, r *http.Request) {
@@ -54,6 +103,47 @@ func DateHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(500, w, r)
 	}
 
+}
+
+func DateLocation(w http.ResponseWriter, r *http.Request) {
+	if r.Method == "GET" {
+		date := r.FormValue("date")
+		err1 := GetDatesData()
+		if err1 != nil {
+			ErrorHandler(500, w, r)
+			return
+		}
+		data := Formatter(Dates)
+		ids, verif := SearchDates(data, date)
+		if verif > 0 {
+			location, err := GetLocationByID(ids)
+			if err != nil {
+				ErrorHandler(500, w, r)
+				return
+			}
+			location = FormatterLocbyDate(location)
+			temp, err := template.ParseFiles("templates/datedetails.html")
+			if err != nil {
+				ErrorHandler(500, w, r)
+				return
+			}
+			DateLocationData := DateLocationData{
+				Date:     date,
+				Location: location,
+			}
+			err = temp.Execute(w, DateLocationData)
+			if err != nil {
+				ErrorHandler(500, w, r)
+				return
+			}
+		} else {
+			ErrorHandler(400, w, r)
+			return
+		}
+	} else {
+		ErrorHandler(405, w, r)
+		return
+	}
 }
 
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
@@ -150,29 +240,10 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 // load home page with all artists data
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
-	// if r.URL.Path != "/" {
-	// 	ErrorHandler(404, w, r)
-	// 	return
-	// }
-	// tmpl, err := template.ParseFiles("./templates/index.html")
-	// if err != nil {
-	// 	ErrorHandler(500, w, r)
-	// 	return
-	// }
 	if r.Method != "GET" {
 		ErrorHandler(405, w, r)
 		return
 	}
-	// err = GetArtistData()
-	// if err != nil {
-	// 	ErrorHandler(500, w, r)
-	// }
-
-	// err = tmpl.Execute(w, Artist)
-	// if err != nil {
-	// 	ErrorHandler(500, w, r)
-	// 	return
-	// }
 	switch r.URL.Path {
 	case "/":
 		tmpl, err := template.ParseFiles("./templates/index.html")
@@ -194,6 +265,12 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		ArtistHandler(w, r)
 	case "/location":
 		LocationHandler(w, r)
+	case "/location/artiste":
+		ArtistLocationsHandler(w, r)
+	case "/date":
+		DateHandler(w, r)
+	case "/date/location":
+		DateLocation(w, r)
 	default:
 		ErrorHandler(404, w, r)
 	}

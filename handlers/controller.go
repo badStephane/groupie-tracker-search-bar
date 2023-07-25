@@ -3,9 +3,11 @@ package handlers
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/ioutil"
 	"net/http"
 	"regexp"
+	"strconv"
 )
 
 var Artist []MyArtist
@@ -87,6 +89,16 @@ func FormatterLoc(data MyLocation) MyLocation {
 	return data
 }
 
+func FormatterLocbyDate(data []Locations) []Locations {
+	var re = regexp.MustCompile(`(\-)|(\_)`)
+	for _, v := range data {
+		for i := 0; i < len(v.Locations); i++ {
+			v.Locations[i] = re.ReplaceAllString(v.Locations[i], " ")
+		}
+	}
+	return data
+}
+
 func RemoveDuplicateLoc(data MyLocation) MyLocation {
 	locMap := make(map[string]bool)
 
@@ -129,4 +141,86 @@ func RemoveDuplicateDate(data MyDate) MyDate {
 		data.Index[i].Dates = date
 	}
 	return data
+}
+
+func SearchLocation(data MyLocation, location string) ([]int, int) {
+	var ids []int
+	var verificateur int
+	// Parcourir chaque élément de la structure
+	for _, item := range data.Index {
+		// Parcourir les locations de l'élément
+		for _, loc := range item.Locations {
+			// Vérifier si la location correspond à la recherche
+			if loc == location {
+				verificateur++
+				ids = append(ids, item.ID)
+				break
+			}
+		}
+	}
+	return ids, verificateur
+}
+
+func SearchDates(data MyDate, date string) ([]int, int) {
+	var ids []int
+	var verificateur int
+	// Parcourir chaque élément de la structure
+	for _, item := range data.Index {
+		// Parcourir les locations de l'élément
+		for _, loc := range item.Dates {
+			// Vérifier si la location correspond à la recherche
+			if loc == date {
+				verificateur++
+				ids = append(ids, item.ID)
+				break
+			}
+		}
+	}
+	return ids, verificateur
+}
+
+func GetLocationByID(ids []int) ([]Locations, error) {
+	locations := []Locations{}
+	for _, id := range ids {
+		idString := strconv.Itoa(id)
+		url := "https://groupietrackers.herokuapp.com/api/locations/" + idString
+		data, err := GetDataFromAPI(url)
+		if err != nil {
+			fmt.Println(err.Error())
+			return nil, err
+		}
+		var location Locations
+		json.Unmarshal(data, &location)
+		locations = append(locations, location)
+	}
+	return locations, nil
+}
+
+func GetartistByID(ids []int) ([]MyArtist, error) {
+	artistes := []MyArtist{}
+	for _, id := range ids {
+		idString := strconv.Itoa(id)
+		url := "https://groupietrackers.herokuapp.com/api/artists/" + idString
+		data, err := GetDataFromAPI(url)
+		if err != nil {
+			return nil, err
+		}
+		var artiste MyArtist
+		json.Unmarshal(data, &artiste)
+		artistes = append(artistes, artiste)
+	}
+	return artistes, nil
+}
+
+func GetDataFromAPI(url string) ([]byte, error) {
+	response, err := http.Get(url)
+	if err != nil {
+		return nil, err
+	}
+	defer response.Body.Close()
+	body, err := ioutil.ReadAll(response.Body)
+	if err != nil {
+		return nil, err
+	}
+	return body, nil
 }
